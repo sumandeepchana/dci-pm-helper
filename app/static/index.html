@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCI PM Helper</title>
+<style>
+  /* ---------- DCI branding ---------- */
+  :root {
+    --red: #C8102E; --red-dark: #A00D25;
+    --text: #2D2D2D; --steel: #606060; --panel: #F3F3F3; --line: #DDDDDD;
+    --done: #1E8E3E; --orange: #E87722;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); background: #FFFFFF;
+    font-family: Aptos, "Segoe UI", Montserrat, Calibri, sans-serif; font-size: 15px;
+  }
+  header {
+    background: var(--red); color: #FFFFFF; padding: 14px 24px;
+    font-size: 22px; font-weight: 700; letter-spacing: .3px;
+  }
+  header { display: flex; align-items: baseline; }
+  header span { font-weight: 400; opacity: .85; font-size: 15px; margin-left: 12px; flex: 1; }
+  header a { color: #FFFFFF; font-size: 13px; font-weight: 400; opacity: .9; }
+  .layout { display: flex; min-height: calc(100vh - 56px - 44px); }
+  footer { text-align: center; color: var(--steel); font-size: 12px; padding: 14px; border-top: 1px solid var(--line); }
+
+  /* ---------- Sidebar ---------- */
+  nav { width: 240px; background: var(--panel); padding: 18px 0; border-right: 1px solid var(--line); }
+  nav h3 { margin: 0 20px 10px; font-size: 12px; text-transform: uppercase; color: var(--steel); letter-spacing: 1px; }
+  .helper { padding: 12px 20px; border-left: 4px solid transparent; cursor: default; }
+  .helper .name { font-weight: 600; }
+  .helper .blurb { font-size: 12px; color: var(--steel); margin-top: 2px; }
+  .helper.active { border-left-color: var(--red); background: #FFFFFF; }
+  .helper.active .name { color: var(--red); }
+  .helper.soon { opacity: .45; }
+  .helper.soon .name::after { content: "Coming soon"; font-size: 11px; font-weight: 400; margin-left: 8px;
+                              background: var(--steel); color: #FFF; padding: 1px 6px; border-radius: 8px; }
+
+  /* ---------- Main area ---------- */
+  main { flex: 1; padding: 28px 36px; max-width: 1050px; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .intro { color: var(--steel); margin: 0 0 22px; }
+  .drops { display: flex; gap: 18px; }
+  .drop {
+    flex: 1; border: 2px dashed #BBBBBB; border-radius: 10px; padding: 26px 18px; text-align: center;
+    background: var(--panel); cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  .drop:hover, .drop.over { border-color: var(--red); background: #FFF5F6; }
+  .drop.has-file { border-style: solid; border-color: var(--done); background: #F2FAF4; }
+  .drop .title { font-weight: 700; font-size: 16px; }
+  .drop .hint { color: var(--steel); font-size: 13px; margin-top: 6px; }
+  .drop .file { margin-top: 10px; font-weight: 600; color: var(--done); word-break: break-all; }
+  .drop input { display: none; }
+  .row { display: flex; gap: 14px; align-items: flex-end; margin-top: 18px; }
+  label.field { flex: 1; font-size: 13px; color: var(--steel); }
+  label.field input {
+    display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; color: var(--text);
+    border: 1px solid #BBBBBB; border-radius: 6px;
+  }
+  label.field input:focus { outline: 2px solid var(--red); border-color: var(--red); }
+  button {
+    font: inherit; font-weight: 700; border: 0; border-radius: 6px; padding: 11px 28px; cursor: pointer;
+    background: var(--red); color: #FFFFFF;
+  }
+  button:hover:not(:disabled) { background: var(--red-dark); }
+  button:disabled { background: #C9C9C9; cursor: not-allowed; }
+  button.secondary { background: #FFFFFF; color: var(--red); border: 2px solid var(--red); }
+  button.secondary.got { color: var(--done); border-color: var(--done); }
+
+  .error { display: none; margin-top: 18px; padding: 12px 16px; border-left: 4px solid var(--red);
+           background: #FDECEE; border-radius: 4px; }
+  .progress { display: none; margin-top: 22px; }
+  .bar { height: 10px; background: var(--panel); border-radius: 5px; overflow: hidden; }
+  .bar div { height: 100%; width: 0; background: var(--red); transition: width .4s; }
+  .progress .msg { margin-top: 8px; color: var(--steel); }
+
+  /* ---------- Results ---------- */
+  .results { display: none; margin-top: 26px; }
+  .tiles { display: flex; gap: 14px; }
+  .tile { flex: 1; background: var(--panel); border-radius: 10px; padding: 16px 18px; border-top: 5px solid var(--steel); }
+  .tile .n { font-size: 34px; font-weight: 700; }
+  .tile .t { color: var(--steel); font-size: 13px; }
+  .tile.done { border-top-color: var(--done); } .tile.done .n { color: var(--done); }
+  .tile.nf { border-top-color: var(--red); } .tile.nf .n { color: var(--red); }
+  .tile.rv { border-top-color: var(--orange); } .tile.rv .n { color: var(--orange); }
+  .tile.fl { border-top-color: var(--red); background: #FDECEE; } .tile.fl .n { color: var(--red); }
+  h2 { font-size: 16px; color: var(--red); margin: 24px 0 6px; }
+  ul { margin: 0; padding-left: 20px; } li { margin-bottom: 4px; }
+  .downloads { display: flex; gap: 14px; margin-top: 26px; }
+  .small { font-size: 12px; color: var(--steel); margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>DCI PM Helper <span>Pick a helper, drop in your files, get a DCI-format answer.</span>
+  <a href="/logout">Sign out</a></header>
+<div class="layout">
+  <nav>
+    <h3>Helpers</h3>
+    <div id="helpers"></div>
+  </nav>
+
+  <main>
+    <h1>Markup Check</h1>
+    <p class="intro">Drop in the Bluebeam markup set and the new Revit PDF. We'll check every markup and
+       give you a back-check PDF and an Excel report.</p>
+
+    <div class="drops">
+      <div class="drop" id="drop-markup" data-label="Markup Set (Bluebeam)">
+        <div class="title">Markup Set (Bluebeam)</div>
+        <div class="hint">Drop the PDF here, or click to choose. Live markups, not flattened.</div>
+        <div class="file"></div>
+        <input type="file" accept=".pdf,application/pdf">
+      </div>
+      <div class="drop" id="drop-final" data-label="Final Set (Revit PDF)">
+        <div class="title">Final Set (Revit PDF)</div>
+        <div class="hint">Drop the PDF here, or click to choose. A fresh Revit export.</div>
+        <div class="file"></div>
+        <input type="file" accept=".pdf,application/pdf">
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="field">Project name (used in the file names)
+        <input id="project" type="text" placeholder="e.g. 5R" maxlength="60">
+      </label>
+      <button id="check" disabled>CHECK</button>
+    </div>
+
+    <div class="error" id="error"></div>
+
+    <div class="progress" id="progress">
+      <div class="bar"><div id="bar"></div></div>
+      <div class="msg" id="msg">Starting...</div>
+    </div>
+
+    <div class="results" id="results">
+      <div class="tiles">
+        <div class="tile done"><div class="n" id="t-done">0</div><div class="t">Done</div></div>
+        <div class="tile nf"><div class="n" id="t-nf">0</div><div class="t">Not found</div></div>
+        <div class="tile rv"><div class="n" id="t-rv">0</div><div class="t">Needs review / Partial</div></div>
+        <div class="tile fl"><div class="n" id="t-fl">0</div><div class="t">Flags</div></div>
+      </div>
+      <h2>Flags: Bluebeam says back-checked, but the change wasn't found</h2>
+      <ul id="flags"></ul>
+      <h2>Redesigned areas</h2>
+      <ul id="headlines"></ul>
+      <div id="notes-wrap" style="display:none"><h2>Sheet notes</h2><ul id="notes"></ul></div>
+      <div class="downloads">
+        <button id="dl-pdf">Download PDF</button>
+        <button id="dl-xlsx">Download Excel</button>
+      </div>
+      <div class="small" id="keep-note"></div>
+    </div>
+  </main>
+</div>
+<footer>Internal DCI beta. Files are deleted after download.</footer>
+
+<script>
+// ---------- Small helpers ----------
+const $ = (id) => document.getElementById(id);
+let maxMb = 150, ttl = 30, jobId = null, poller = null;
+const files = { markup: null, final: null };
+
+function showError(text) { const e = $("error"); e.textContent = text; e.style.display = text ? "block" : "none"; }
+function fillList(id, items) {
+  const ul = $(id); ul.innerHTML = "";
+  (items.length ? items : ["None"]).forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+}
+
+// If the sign-in ran out (8 hours), the server answers 401: go back to the password page
+function signedOut(r) { if (r.status === 401) { location.href = "/login?e=expired"; return true; } return false; }
+
+// ---------- Sidebar: every helper; ones not switched on are greyed out ----------
+fetch("/api/helpers").then(r => { if (signedOut(r)) throw 0; return r.json(); }).then(data => {
+  maxMb = data.max_upload_mb; ttl = data.job_ttl_minutes;
+  const box = $("helpers");
+  data.helpers.forEach(h => {
+    const div = document.createElement("div");
+    div.className = "helper " + (h.id === "markupcheck" && h.enabled ? "active" : (h.enabled ? "" : "soon"));
+    div.innerHTML = `<div class="name"></div><div class="blurb"></div>`;
+    div.querySelector(".name").textContent = h.name;
+    div.querySelector(".blurb").textContent = h.blurb;
+    box.appendChild(div);
+  });
+});
+
+// ---------- Drop zones ----------
+function setupDrop(zoneId, key) {
+  const zone = $(zoneId), input = zone.querySelector("input");
+  const take = (file) => {
+    showError("");
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".pdf")) {
+      showError(`The ${zone.dataset.label} must be a PDF. "${file.name}" isn't a .pdf file.`); return;
+    }
+    if (file.size > maxMb * 1024 * 1024) {
+      showError(`"${file.name}" is bigger than ${maxMb} MB. Try printing only the sheets you marked up.`); return;
+    }
+    files[key] = file;
+    zone.classList.add("has-file");
+    zone.querySelector(".file").textContent = `${file.name} (${(file.size / 1048576).toFixed(1)} MB)`;
+    $("check").disabled = !(files.markup && files.final);
+  };
+  zone.addEventListener("click", () => input.click());
+  input.addEventListener("change", () => take(input.files[0]));
+  zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+  zone.addEventListener("drop", (e) => { e.preventDefault(); zone.classList.remove("over"); take(e.dataTransfer.files[0]); });
+}
+setupDrop("drop-markup", "markup");
+setupDrop("drop-final", "final");
+
+// ---------- CHECK: upload, then poll for progress ----------
+$("check").addEventListener("click", () => {
+  showError("");
+  $("results").style.display = "none";
+  $("check").disabled = true;
+  $("progress").style.display = "block";
+  $("bar").style.width = "0%";
+
+  const form = new FormData();
+  form.append("markup_set", files.markup);
+  form.append("final_set", files.final);
+  form.append("project", $("project").value.trim());
+
+  const xhr = new XMLHttpRequest();          // XHR (not fetch) so we can show upload progress
+  xhr.open("POST", "/api/markupcheck/jobs");
+  xhr.upload.onprogress = (e) => {
+    if (e.lengthComputable) $("msg").textContent = `Uploading... ${Math.round(100 * e.loaded / e.total)}%`;
+  };
+  xhr.onload = () => {
+    if (signedOut(xhr)) return;
+    let data = {};
+    try { data = JSON.parse(xhr.responseText); } catch (err) {}
+    if (xhr.status !== 200) {
+      $("progress").style.display = "none";
+      showError(data.error || data.detail || "The upload didn't work. Please try again.");
+      $("check").disabled = false;
+      return;
+    }
+    jobId = data.job_id;
+    poller = setInterval(poll, 1000);
+  };
+  xhr.onerror = () => {
+    $("progress").style.display = "none";
+    showError("Couldn't reach the server. Is it still running?");
+    $("check").disabled = false;
+  };
+  xhr.send(form);
+});
+
+function poll() {
+  fetch(`/api/markupcheck/jobs/${jobId}`).then(r => r.json().then(d => [r.status, d])).then(([code, d]) => {
+    if (code === 401) { stop(); location.href = "/login?e=expired"; return; }
+    if (code !== 200) { stop(); showError(d.detail || "This check has expired."); return; }
+    $("msg").textContent = d.message;
+    $("bar").style.width = (d.percent || 0) + "%";
+    if (d.status === "error") { stop(); showError(d.message); }
+    if (d.status === "done") { stop(); showResults(d); }
+  }).catch(() => {});
+}
+function stop() { clearInterval(poller); poller = null; $("check").disabled = !(files.markup && files.final); }
+
+// ---------- Results ----------
+function showResults(d) {
+  $("progress").style.display = "none";
+  const r = d.result;
+  $("t-done").textContent = r.tiles.done;
+  $("t-nf").textContent = r.tiles.not_found;
+  $("t-rv").textContent = r.tiles.review_partial;
+  $("t-fl").textContent = r.tiles.flags;
+  fillList("flags", r.flags);
+  fillList("headlines", r.headlines);
+  $("notes-wrap").style.display = r.notes.length ? "block" : "none";
+  fillList("notes", r.notes);
+  $("dl-pdf").textContent = `Download PDF (${d.project} MarkupCheck.pdf)`;
+  $("dl-xlsx").textContent = `Download Excel (${d.project} MarkupCheck.xlsx)`;
+  ["dl-pdf", "dl-xlsx"].forEach(id => $(id).classList.remove("secondary", "got"));
+  $("keep-note").textContent = `Your files are deleted from the server after you download both, or after ${ttl} minutes.`;
+  $("results").style.display = "block";
+}
+function download(kind, buttonId) {
+  window.location.href = `/api/markupcheck/jobs/${jobId}/download/${kind}`;
+  $(buttonId).classList.add("secondary", "got");
+}
+$("dl-pdf").addEventListener("click", () => download("pdf", "dl-pdf"));
+$("dl-xlsx").addEventListener("click", () => download("xlsx", "dl-xlsx"));
+</script>
+</body>
+</html>

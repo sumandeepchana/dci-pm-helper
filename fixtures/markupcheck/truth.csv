@@ -1,0 +1,195 @@
+sheet,page,markup_id,color,intent,markup_types,markup_text,author,bluebeam_status,expected_status,notes,x0,y0,x1,y1
+S2.07,1,1,green,DELETE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1773,233,1794,290
+S2.07,1,2,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1644,1651,1669,1685
+S2.07,1,3,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1761,2044,1783,2060
+S2.07,1,4,red,ADD/CHANGE,Callout,1T,mcabrera,Engineering Backchecks Completed,DONE,,1688,2211,1710,2227
+S2.07,1,5,green,DELETE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1651,2217,1666,2238
+S2.07,1,6,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,1627,2223,1707,2235
+S2.07,1,7,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2050,2044,2073,2060
+S2.07,1,8,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1838,2031,1854,2053
+S2.07,1,9,red,ADD/CHANGE,Callout,6T,mcabrera,Engineering Backchecks Completed,DONE,,2068,1991,2090,2007
+S2.07,1,10,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1792,1829,1814,1845
+S2.07,1,11,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2000,1834,2022,1850
+S2.07,1,12,red,ADD/CHANGE,Callout,6T,mcabrera,Engineering Backchecks Completed,DONE,,1993,1701,2016,1716
+S2.07,1,13,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1705,1702,1728,1718
+S2.07,1,14,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1624,1657,1640,1679
+S2.07,1,15,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1645,1442,1661,1464
+S2.07,1,16,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2108,1440,2124,1462
+S2.07,1,17,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2131,1718,2146,1740
+S2.07,1,18,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1886,1298,1908,1313
+S2.07,1,19,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1628,1288,1644,1310
+S2.07,1,20,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1768,1265,1784,1287
+S2.07,1,21,red,ADD/CHANGE,Callout,6T,mcabrera,Engineering Backchecks Completed,DONE,,2072,1153,2094,1169
+S2.07,1,22,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1984,1089,2006,1104
+S2.07,1,23,red,ADD/CHANGE,Callout,6T,mcabrera,Engineering Backchecks Completed,DONE,,1678,1153,1700,1169
+S2.07,1,24,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1748,1061,1763,1083
+S2.07,1,25,red,ADD/CHANGE,Callout,6T,mcabrera,Engineering Backchecks Completed,DONE,,2059,864,2081,880
+S2.07,1,26,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2107,723,2123,745
+S2.07,1,27,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1668,667,1684,689
+S2.07,1,28,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2117,432,2132,454
+S2.07,1,29,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2053,403,2075,418
+S2.07,1,30,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1890,485,1906,507
+S2.07,1,31,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1640,433,1656,455
+S2.07,1,32,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1697,400,1719,416
+S2.07,1,33,red,ADD/CHANGE,Callout,6T,mcabrera,Engineering Backchecks Completed,DONE,,1633,270,1649,292
+S2.07,1,34,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2124,270,2139,292
+S2.07,1,35,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1946,293,1961,315
+S2.07,1,36,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,2114,210,2127,291
+S2.07,1,37,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1988,277,2011,292
+S2.07,1,38,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1891,779,1907,801
+S2.07,1,39,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1865,802,1887,818
+S2.07,1,40,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2084,881,2100,903
+S2.07,1,41,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2090,971,2106,993
+S2.07,1,42,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1789,1023,1811,1039
+S2.07,1,43,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1965,1071,1981,1093
+S2.07,1,44,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1658,1133,1673,1155
+S2.07,1,45,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2009,2080,2025,2103
+S2.07,1,46,red,ADD/CHANGE,Callout,6T,mcabrera,Engineering Backchecks Completed,DONE,,1647,2187,1663,2209
+S2.07,1,47,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,2116,2030,2132,2052
+S2.07,1,48,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1637,2029,1653,2051
+S2.07,1,49,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1957,1872,1972,1894
+S2.07,1,50,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1752,1867,1767,1889
+S2.07,1,51,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1966,2170,1992,2205
+S2.07,1,52,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,2103,2177,2129,2212
+S2.07,1,53,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,2029,2073,2055,2108
+S2.07,1,54,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,2085,2023,2111,2058
+S2.07,1,55,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,463,2220,485,2234
+S2.07,1,56,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1719,2079,1735,2101
+S2.07,1,57,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1740,2073,1765,2109
+S2.07,1,58,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1859,2025,1884,2060
+S2.07,1,59,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1810,2171,1835,2207
+S2.07,1,60,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1667,2180,1692,2216
+S2.07,1,61,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1657,2022,1682,2058
+S2.07,1,62,red,ADD/CHANGE,Callout,6T,mcabrera,Engineering Backchecks Completed,DONE,,2085,2183,2100,2205
+S2.07,1,63,red,ADD/CHANGE,Callout,6T,mcabrera,Engineering Backchecks Completed,DONE,,1789,2180,1805,2202
+S2.07,1,64,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1726,1701,1758,1725
+S2.07,1,65,red,ADD/CHANGE,Callout,2T,mcabrera,Engineering Backchecks Completed,DONE,,1918,1335,1933,1357
+S2.07,1,66,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1680,706,1715,733
+S2.07,1,67,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1658,427,1682,461
+S2.07,1,68,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1739,433,1763,466
+S2.07,1,69,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1909,478,1932,511
+S2.07,1,70,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,2030,431,2053,465
+S2.07,1,71,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,2087,427,2111,461
+S2.07,1,72,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1653,264,1676,297
+S2.07,1,73,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,1889,291,1900,404
+S2.07,1,74,red,ADD/CHANGE,Arrow,,mcabrera,Engineering Backchecks Completed,DONE,,1640,328,2132,374
+S2.07,1,75,red,ADD/CHANGE,Ellipse,,mcabrera,Engineering Backchecks Completed,DONE,,1889,346,1901,355
+S2.07,1,76,red,ADD/CHANGE,Callout,8B,mcabrera,Engineering Backchecks Completed,DONE,,1878,369,1893,391
+S2.07,1,77,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,1889,2074,1900,2188
+S2.07,1,78,red,ADD/CHANGE,Arrow,,mcabrera,Engineering Backchecks Completed,DONE,,1647,2114,2122,2155
+S2.07,1,79,red,ADD/CHANGE,Ellipse,,mcabrera,Engineering Backchecks Completed,DONE,,1889,2129,1901,2139
+S2.07,1,80,red,ADD/CHANGE,Callout,8B,mcabrera,Engineering Backchecks Completed,DONE,,1878,2089,1893,2111
+S2.07,1,81,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,1648,1525,1659,1638
+S2.07,1,82,red,ADD/CHANGE,Arrow,,mcabrera,Engineering Backchecks Completed,DONE,,1625,1608,1772,1631
+S2.07,1,83,red,ADD/CHANGE,Ellipse,,mcabrera,Engineering Backchecks Completed,DONE,,1648,1618,1659,1629
+S2.07,1,84,red,ADD/CHANGE,Callout,8B,mcabrera,Engineering Backchecks Completed,DONE,,1635,1539,1651,1561
+S2.07,1,85,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,2116,1525,2127,1638
+S2.07,1,86,red,ADD/CHANGE,Callout,8B,mcabrera,Engineering Backchecks Completed,DONE,,2103,1539,2118,1561
+S2.07,1,87,red,ADD/CHANGE,Arrow,,mcabrera,Engineering Backchecks Completed,DONE,,1997,1598,2147,1632
+S2.07,1,88,red,ADD/CHANGE,Ellipse,,mcabrera,Engineering Backchecks Completed,DONE,,2117,1603,2126,1613
+S2.07,1,89,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,2056,882,2067,996
+S2.07,1,90,red,ADD/CHANGE,Callout,8B,mcabrera,Engineering Backchecks Completed,DONE,,2043,940,2058,962
+S2.07,1,91,red,ADD/CHANGE,Arrow,,mcabrera,Engineering Backchecks Completed,DONE,,1996,898,2119,940
+S2.07,1,92,red,ADD/CHANGE,Ellipse,,mcabrera,Engineering Backchecks Completed,DONE,,2057,913,2066,923
+S2.07,1,93,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,1882,651,1893,764
+S2.07,1,94,red,ADD/CHANGE,Callout,8B,mcabrera,Engineering Backchecks Completed,DONE,,1869,708,1884,730
+S2.07,1,95,red,ADD/CHANGE,Arrow,,mcabrera,Engineering Backchecks Completed,DONE,,1763,676,2005,723
+S2.07,1,96,red,ADD/CHANGE,Ellipse,,mcabrera,Engineering Backchecks Completed,DONE,,1883,694,1892,704
+S2.07,1,97,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,2053,726,2064,839
+S2.07,1,98,red,ADD/CHANGE,Arrow,,mcabrera,Engineering Backchecks Completed,DONE,,1996,774,2120,798
+S2.07,1,99,red,ADD/CHANGE,Callout,8B,mcabrera,Engineering Backchecks Completed,DONE,,2040,755,2056,777
+S2.07,1,100,red,ADD/CHANGE,Ellipse,,mcabrera,Engineering Backchecks Completed,DONE,,2054,782,2064,792
+S2.07,1,101,red,ADD/CHANGE,ANCHOR END,,mcabrera,Engineering Backchecks Completed,DONE,,598,1964,644,2035
+S2.07,1,102,red,ADD/CHANGE,ANCHOR END,,mcabrera,Engineering Backchecks Completed,DONE,,496,1801,541,1872
+S2.07,1,103,red,ADD/CHANGE,Callout,(10),mcabrera,Engineering Backchecks Completed,DONE,,464,2294,475,2310
+S2.07,1,104,red,ADD/CHANGE,Callout,(20),mcabrera,Engineering Backchecks Completed,DONE,,596,2285,607,2301
+S2.07,1,105,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1967,286,1992,321
+S2.07,1,106,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,2094,265,2119,300
+S2.07,1,107,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,2056,704,2090,730
+S2.07,1,108,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1764,259,1789,295
+S2.07,1,109,red,ADD/CHANGE,Callout,6T,mcabrera,Engineering Backchecks Completed,DONE,,1791,267,1807,289
+S2.07,1,110,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1939,1118,1964,1153
+S2.07,1,111,green,DELETE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,2086,1691,2142,1711
+S2.07,1,112,red,ADD/CHANGE,Callout,(6) ADDL BANDED TENDONS,mcabrera,Engineering Backchecks Completed,DONE,,622,1983,700,2030
+S2.07,1,113,red,ADD/CHANGE,Callout,(4) ADDL BANDED TENDONS,mcabrera,Engineering Backchecks Completed,DONE,,456,1821,521,1856
+S2.07,1,114,red,ADD/CHANGE,ANCHOR END,,mcabrera,Engineering Backchecks Completed,DONE,,627,458,690,538
+S2.07,1,115,red,ADD/CHANGE,Callout,(6) ADDL BANDED TENDONS,mcabrera,Engineering Backchecks Completed,DONE,,578,458,663,509
+S2.07,1,116,red,ADD/CHANGE,Callout,(4) ADDL BANDED TENDONS,mcabrera,Engineering Backchecks Completed,DONE,,459,720,530,756
+S2.07,1,117,red,ADD/CHANGE,Callout,(4) ADDL BANDED TENDONS,mcabrera,Engineering Backchecks Completed,DONE,,743,726,853,761
+S2.07,1,118,red,ADD/CHANGE,Callout,(20),mcabrera,Engineering Backchecks Completed,DONE,,706,205,717,219
+S2.07,1,119,red,ADD/CHANGE,Callout,(12),mcabrera,Engineering Backchecks Completed,DONE,,419,210,430,224
+S2.07,1,120,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,797,506,815,531
+S2.07,1,121,red,ADD/CHANGE,Arrow,,mcabrera,Engineering Backchecks Completed,DONE,,774,233,813,516
+S2.07,1,122,red,ADD/CHANGE,Callout,(12),mcabrera,Engineering Backchecks Completed,DONE,,888,179,899,193
+S2.10,2,123,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,1761,799,1772,902
+S2.10,2,124,red,ADD/CHANGE,Callout,1T,mcabrera,Engineering Backchecks Completed,DONE,,1754,803,1765,825
+S2.10,2,125,red,ADD/CHANGE,Callout+PolyLine,3T / 3B,mcabrera,Engineering Backchecks Completed,DONE,,2086,853,2116,923
+S2.10,2,126,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,2090,804,2108,870
+S2.10,2,127,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,2085,802,2102,868
+S2.10,2,128,red,ADD/CHANGE,Callout,3T,mcabrera,Engineering Backchecks Completed,DONE,,2084,812,2095,833
+S2.10,2,129,red,ADD/CHANGE,Callout,3B,mcabrera,Engineering Backchecks Completed,DONE,,2105,812,2116,833
+S2.10,2,130,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,2047,855,2113,873
+S2.10,2,131,red,ADD/CHANGE,Callout,3T,mcabrera,Engineering Backchecks Completed,DONE,,2048,848,2070,859
+S2.10,2,132,red,ADD/CHANGE,Callout+Polygon,SR3,mcabrera,Engineering Backchecks Completed,DONE,,2050,877,2098,901
+S2.10,2,133,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1764,847,1782,913
+S2.10,2,134,red,ADD/CHANGE,Callout,3B,mcabrera,Engineering Backchecks Completed,DONE,,1772,884,1783,905
+S2.10,2,135,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1765,784,1783,850
+S2.10,2,136,red,ADD/CHANGE,Callout,3B,mcabrera,Engineering Backchecks Completed,DONE,,1772,791,1783,813
+S2.10,2,137,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,1714,841,1816,852
+S2.10,2,138,red,ADD/CHANGE,Callout,1T,mcabrera,Engineering Backchecks Completed,DONE,,1793,834,1815,845
+S2.10,2,139,red,ADD/CHANGE,Callout+PolyLine,3B / 3T,mcabrera,Engineering Backchecks Completed,DONE,,1656,801,1686,871
+S2.10,2,140,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1664,853,1682,919
+S2.10,2,141,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1670,857,1687,923
+S2.10,2,142,red,ADD/CHANGE,Callout,3B,mcabrera,Engineering Backchecks Completed,DONE,,1677,896,1688,918
+S2.10,2,143,red,ADD/CHANGE,Callout,3T,mcabrera,Engineering Backchecks Completed,DONE,,1656,896,1667,918
+S2.10,2,144,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1664,851,1729,869
+S2.10,2,145,red,ADD/CHANGE,Callout,3T,mcabrera,Engineering Backchecks Completed,DONE,,1702,851,1724,862
+S2.10,2,146,red,ADD/CHANGE,Callout+Polygon,SR3,mcabrera,Engineering Backchecks Completed,DONE,,1674,828,1722,852
+S2.10,2,147,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,1927,1715,2011,1726
+S2.10,2,148,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,1928,1710,2030,1721
+S2.10,2,149,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1971,1844,2037,1862
+S2.10,2,150,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1914,1844,1979,1862
+S2.10,2,151,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1966,1792,1984,1858
+S2.10,2,152,red,ADD/CHANGE,PolyLine,,mcabrera,Engineering Backchecks Completed,DONE,,1966,1849,1984,1915
+S2.10,2,153,red,ADD/CHANGE,Callout,3T,mcabrera,Engineering Backchecks Completed,DONE,,2006,1836,2028,1847
+S2.10,2,154,red,ADD/CHANGE,Callout,3T,mcabrera,Engineering Backchecks Completed,DONE,,1958,1797,1969,1819
+S2.10,2,155,red,ADD/CHANGE,Callout,3T,mcabrera,Engineering Backchecks Completed,DONE,,1959,1887,1970,1909
+S2.10,2,156,red,ADD/CHANGE,Callout,3T,mcabrera,Engineering Backchecks Completed,DONE,,1921,1836,1943,1847
+S2.10,2,157,red,ADD/CHANGE,Callout+Polygon,SR4,mcabrera,Engineering Backchecks Completed,DONE,,1976,1864,2023,1888
+S2.10,2,158,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,REVIEW,"area redesigned (HSS columns -> CC14, slab 16in -> 8in) - PM confirm",2082,1778,2101,1867
+S2.10,2,159,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,REVIEW,"area redesigned (HSS columns -> CC14, slab 16in -> 8in) - PM confirm",2043,1820,2132,1838
+S2.10,2,160,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,DONE,,1677,1778,1695,1867
+S2.10,2,161,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,REVIEW,"area redesigned (HSS columns -> CC14, slab 16in -> 8in) - PM confirm",1637,1820,1727,1838
+S2.10,2,162,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,REVIEW,"area redesigned (HSS columns -> CC14, slab 16in -> 8in) - PM confirm",1996,1778,2014,1867
+S2.10,2,163,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,REVIEW,"area redesigned (HSS columns -> CC14, slab 16in -> 8in) - PM confirm",1956,1819,2046,1838
+S2.10,2,164,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,DONE,,1970,1810,1988,1894
+S2.10,2,165,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,CHECK,"Bluebeam says Eng Backcheck done, but 2B not visible in final - PM confirm",2108,1572,2126,1661
+S2.10,2,166,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,CHECK,"Bluebeam says Eng Backcheck done, but 2B not visible in final - PM confirm",2063,1613,2152,1632
+S2.10,2,167,red,ADD/CHANGE,Line,,mcabrera,Engineering Backchecks Completed,DONE,,1957,1670,1972,1773
+S2.10,2,168,red,ADD/CHANGE,Callout,1T / 2B,mcabrera,Engineering Backchecks Completed,REVIEW,"area redesigned (HSS columns -> CC14, slab 16in -> 8in) - PM confirm",1950,1746,1979,1767
+S2.10,2,169,red,ADD/CHANGE,Callout,1T / 2B,mcabrera,Engineering Backchecks Completed,CHECK,1T found in final; 2B not visible - expect PARTIAL. PM confirm,1996,1703,2017,1733
+S2.10,2,170,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,DONE,,1676,2058,1695,2147
+S2.10,2,171,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,DONE,,1642,2099,1731,2117
+S2.10,2,172,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,DONE,,1811,2058,1830,2147
+S2.10,2,173,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,DONE,,1772,2099,1861,2117
+S2.10,2,174,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,DONE,,1948,2058,1966,2147
+S2.10,2,175,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,DONE,,1909,2099,1998,2117
+S2.10,2,176,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,DONE,,2083,2058,2101,2147
+S2.10,2,177,red,ADD/CHANGE,Callout+Line,2B,mcabrera,Engineering Backchecks Completed,DONE,,2044,2099,2133,2117
+S2.10,2,178,red,ADD/CHANGE,Callout+Polygon,SR4,mcabrera,Engineering Backchecks Completed,REVIEW,"area redesigned (HSS columns -> CC14, slab 16in -> 8in) - PM confirm",1984,1730,2031,1755
+S2.10,2,179,red,ADD/CHANGE,Callout+Polygon,SR4,mcabrera,Engineering Backchecks Completed,DONE,,1777,812,1824,836
+S2.10,2,180,green,DELETE,Polygon,,mcabrera,Engineering Backchecks Completed,DONE,,1899,842,1964,860
+S2.10,2,181,red,ADD/CHANGE,Rectangle,,mcabrera,Engineering Backchecks Completed,DONE,,1905,854,1959,937
+S2.10,2,182,red,ADD/CHANGE,Snapshot,,jevans,,IGNORE,no status set (by jevans) - reference only?,1776,375,1812,388
+S2.10,2,183,red,ADD/CHANGE,Snapshot,,jevans,,IGNORE,no status set (by jevans) - reference only?,1892,301,1928,315
+S2.10,2,184,red,ADD/CHANGE,Snapshot,,jevans,,IGNORE,no status set (by jevans) - reference only?,1951,447,1987,461
+S2.10,2,185,red,ADD/CHANGE,Snapshot,,jevans,,IGNORE,no status set (by jevans) - reference only?,1583,899,1619,912
+S2.10,2,186,red,ADD/CHANGE,Snapshot,,jevans,,IGNORE,no status set (by jevans) - reference only?,1682,884,1718,897
+S2.10,2,187,red,ADD/CHANGE,Snapshot,,jevans,,IGNORE,no status set (by jevans) - reference only?,1577,1054,1613,1068
+S2.10,2,188,red,ADD/CHANGE,Snapshot,,jevans,,IGNORE,no status set (by jevans) - reference only?,1689,1085,1725,1098
+S2.10,2,189,red,ADD/CHANGE,Snapshot,,jevans,,IGNORE,no status set (by jevans) - reference only?,2170,1263,2206,1277
+S2.10,2,190,red,ADD/CHANGE,Snapshot,,jevans,,IGNORE,no status set (by jevans) - reference only?,1686,1414,1722,1428
+S5.21,3,191,red,ADD/CHANGE,Ellipse,,mcabrera,Engineering Backchecks Completed,DONE,,1402,520,1450,569
+S5.21,3,192,red,ADD/CHANGE,Snapshot,,mcabrera,Engineering Backchecks Completed,DONE,,1397,36,3128,570
+S5.21,3,193,other,INFO,Rectangle,,ssingh,,IGNORE,no status set (by ssingh) - reference only?,1413,536,1439,555
+S5.21,3,194,red,ADD/CHANGE,Text Box,3,mcabrera,Engineering Backchecks Completed,DONE,,1414,533,1437,565

@@ -1,0 +1,20 @@
+# Python's private copy of packages for this project
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Working files the app makes - never commit these
+temp/
+output/
+debug/
+library.db
+usage_log.csv
+index_report.txt
+
+# Secrets - never commit
+.env
+
+# Real DCI project drawings (the test samples) stay on DCI machines, not on GitHub.
+# The tests need them, so keep your local copies in fixtures/markupcheck/.
+fixtures/**/*.pdf

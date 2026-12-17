@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCI PM Helper - Sign in</title>
+<style>
+  :root { --red: #C8102E; --red-dark: #A00D25; --text: #2D2D2D; --steel: #606060; --panel: #F3F3F3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); background: var(--panel);
+         font-family: Aptos, "Segoe UI", Montserrat, Calibri, sans-serif; font-size: 15px;
+         min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: var(--red); color: #FFFFFF; padding: 14px 24px; font-size: 22px; font-weight: 700; }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  form { background: #FFFFFF; padding: 32px 36px; border-radius: 10px; width: 100%; max-width: 380px;
+         border-top: 5px solid var(--red); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  h1 { margin: 0 0 6px; font-size: 20px; }
+  p { margin: 0 0 20px; color: var(--steel); }
+  label { font-size: 13px; color: var(--steel); }
+  input { display: block; width: 100%; margin: 4px 0 18px; padding: 10px 12px; font: inherit;
+          border: 1px solid #BBBBBB; border-radius: 6px; }
+  input:focus { outline: 2px solid var(--red); border-color: var(--red); }
+  button { width: 100%; font: inherit; font-weight: 700; border: 0; border-radius: 6px; padding: 11px;
+           cursor: pointer; background: var(--red); color: #FFFFFF; }
+  button:hover { background: var(--red-dark); }
+  .error { display: none; margin-bottom: 16px; padding: 10px 12px; border-left: 4px solid var(--red);
+           background: #FDECEE; border-radius: 4px; font-size: 14px; }
+  footer { text-align: center; color: var(--steel); font-size: 12px; padding: 14px; }
+</style>
+</head>
+<body>
+<header>DCI PM Helper</header>
+<main>
+  <form method="post" action="/login">
+    <h1>Sign in</h1>
+    <p>Enter the team password to use the DCI PM Helper.</p>
+    <div class="error" id="error"></div>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" autofocus required>
+    <button type="submit">Sign in</button>
+  </form>
+</main>
+<footer>Internal DCI beta. Files are deleted after download.</footer>
+<script>
+  // Show a plain-English message if the server sent us back here with ?e=...
+  const messages = {
+    wrong: "That password isn't right. Please try again.",
+    locked: "Too many wrong tries. Please wait a few minutes and try again.",
+    expired: "Your sign-in has expired. Please sign in again."
+  };
+  const e = new URLSearchParams(location.search).get("e");
+  if (messages[e]) { const box = document.getElementById("error"); box.textContent = messages[e]; box.style.display = "block"; }
+</script>
+</body>
+</html>

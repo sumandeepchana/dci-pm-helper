@@ -1,0 +1,6 @@
+# Extra packages for your laptop only (tests and the library helpers, which stay off on Render).
+# Install with:  pip install -r requirements-dev.txt
+-r requirements.txt
+pytest==9.2.0
+anthropic==2.22.0
+python-docx==1.2.0

@@ -1,0 +1,15 @@
+.venv
+.git
+.pytest_cache
+__pycache__
+*.pyc
+fixtures
+output
+debug
+temp
+tests
+recipes
+library.db
+usage_log.csv
+index_report.txt
+.env

@@ -1,0 +1,118 @@
+{
+    "library_path": "C:\\Users\\ssingh\\OneDrive - D' Amato Conversano Inc\\Projects",
+    "database_file": "library.db",
+    "piece_size": 1200,
+    "min_text_per_page": 50,
+
+    "_helpers": "Helpers switched ON when the HELPERS environment variable isn't set (e.g. HELPERS=markupcheck,ask_library). The sidebar always lists every helper; ones not switched on show greyed out as 'Coming soon'.",
+    "helpers": ["markupcheck"],
+
+    "web": {
+        "_max_upload_mb": "Largest PDF the web page accepts, per file.",
+        "max_upload_mb": 150,
+        "_job_ttl_minutes": "A finished job's temp folder is deleted after both downloads, or this many minutes after it finished, whichever comes first.",
+        "job_ttl_minutes": 30,
+        "_max_parallel_jobs": "How many checks run at the same time. Others wait in line. Measured: about 0.35 GB per running check (3 at once peaked at 1.1 GB), so 3 fits a 2 GB server.",
+        "max_parallel_jobs": 3,
+        "_session_hours": "How long a sign-in lasts before the password is asked again.",
+        "session_hours": 8,
+        "_login_max_tries": "Wrong passwords allowed from one address before it's locked out for login_lockout_minutes.",
+        "login_max_tries": 10,
+        "login_lockout_minutes": 15
+    },
+
+    "markupcheck": {
+        "_title_block_box": "Where to look for the sheet number: the bottom-right corner, as a fraction of the page width/height (0.15 = the last 15%).",
+        "title_block_box": { "right_fraction": 0.15, "bottom_fraction": 0.10 },
+
+        "_sheet_number_pattern": "What a sheet number looks like (S2.07, S5.21, A-101). The LARGEST match inside the corner box wins.",
+        "sheet_number_pattern": "[A-Z]{1,2}-?\\d{1,3}(\\.\\d{1,3})?[A-Z]?",
+
+        "_color_tolerance": "How far (0 to 1, per red/green/blue channel) a colour may be from pure red (1,0,0) or pure green (0,1,0) and still count.",
+        "color_tolerance": 0.15,
+
+        "_status_order": "The Bluebeam status steps, lowest to highest. Used to find each markup's highest status and to spot a status that went back.",
+        "status_order": [
+            "Ready to Draft",
+            "Drafting Completed",
+            "Drafting Backchecks Completed",
+            "Engineering Backchecks Completed"
+        ],
+
+        "_alignment_dpi": "Resolution for the quick 'do the two sets line up?' check. Low is fine: 36 dpi = 2 pt per pixel, and the check measures fractions of a pixel.",
+        "alignment_dpi": 36,
+        "_alignment_warn_pt": "Warn if a sheet in the final set is shifted more than this many points from the original (72 pt = 1 inch).",
+        "alignment_warn_pt": 2,
+
+        "_ink_threshold": "Gray level (0 = black, 255 = white) below which a pixel counts as ink.",
+        "ink_threshold": 200,
+
+        "_detail_bubble_min_height": "A detail number in its bubble is printed big. Numbers shorter than this (pt) are ignored, e.g. bar marks and dimensions.",
+        "detail_bubble_min_height": 18,
+        "_detail_title_line_min_length": "Revit draws a thick title line to the right of the detail bubble. Shorter lines (pt) don't count.",
+        "detail_title_line_min_length": 100,
+        "_detail_title_line_min_width": "How thick (pt) the title line must be. Thin lines are dimensions and leaders.",
+        "detail_title_line_min_width": 1.0,
+        "_detail_max_sheet_fraction": "A detail box is used only if it covers less than this share of the sheet. Bigger = a plan view, never a detail.",
+        "detail_max_sheet_fraction": 0.15,
+        "_detail_padding_pt": "Space added around the detail's ink when drawing its box.",
+        "detail_padding_pt": 10,
+        "_detail_inside_share": "An item uses a detail box only if at least this share of the item's area is inside it (0.5 = half).",
+        "detail_inside_share": 0.5,
+        "_detail_touch_share": "If at least this share of an item lies in each of 2+ detail boxes, it 'spans 2 details' and uses the fallback.",
+        "detail_touch_share": 0.1,
+        "_long_line_fraction": "Lines longer than this share of the sheet width/height are the sheet border or title block frame. They're ignored when finding detail ink.",
+        "long_line_fraction": 0.3,
+
+        "_region_tolerances_pt": "Fallback check regions: the markup's box grown by each of these amounts (pt). Stage 3b tries them in order. 150 pt is about 2 inches.",
+        "region_tolerances_pt": [30, 80, 150],
+
+        "_check_dpi": "Resolution for the pixel check (method C). 150 dpi: a thin line is about 1 pixel wide.",
+        "check_dpi": 150,
+        "_pixel_slack_px": "Ink that moved by up to this many pixels doesn't count as new or removed (hides tiny shifts and anti-aliasing).",
+        "pixel_slack_px": 2,
+        "_min_blob_px": "Specks: a patch of new/removed ink smaller than this many pixels is ignored.",
+        "min_blob_px": 25,
+        "_min_ink_change_px": "Method C says DONE when the region has at least this many pixels of new ink (red) or removed ink (green). 150 px = about 1 inch of thin line.",
+        "min_ink_change_px": 150,
+        "_snapshot_new_ink_share": "A red Snapshot inside a detail box (a whole new detail) is DONE when at least this share of the detail's ink is new.",
+        "snapshot_new_ink_share": 0.3,
+        "_delete_word_pad_pt": "Method B: a word counts as 'under' a green shape if its centre is inside the shape grown by this many pt.",
+        "delete_word_pad_pt": 2,
+        "_delete_line_reach_pt": "Method B for green Lines/PolyLines: a word counts as 'under' the line if it's within this many pt of the line itself (not its bounding box).",
+        "delete_line_reach_pt": 6,
+        "_delete_ink_gone_share": "Green shape with no words under it: DONE when at least this share of the original ink under the shape is gone in the final.",
+        "delete_ink_gone_share": 0.6,
+        "_delete_line_ink_band_pt": "Green Lines/PolyLines: the ink 'along the line' is the ink within this many pt of the line, on each side. Kept narrow so a parallel bar next to it doesn't count.",
+        "delete_line_ink_band_pt": 2.5,
+        "_redesign_changed_share": "If more than this share of the ink in an item's 150 pt region changed (new + removed), the item gets the note 'area redesigned - check intent, not just tags'. Notes only.",
+        "redesign_changed_share": 0.4,
+        "_new_word_same_place_pt": "Shared-match check: a word in the final counts as NEW unless the same word sat within this many pt of it in the original.",
+        "new_word_same_place_pt": 3,
+
+        "_unmarked_merge_gap_pt": "Unmarked changes: patches of changed ink closer than this (pt) are merged into one area.",
+        "unmarked_merge_gap_pt": 50,
+        "_unmarked_min_ink_px": "Unmarked changes: areas with less changed ink than this (pixels at check_dpi) are dropped. 300 px = about 2 inches of thin line.",
+        "unmarked_min_ink_px": 300,
+        "_unmarked_max_clouds": "At most this many unmarked areas get a cloud per sheet (the largest). The rest are listed as '+N more areas'.",
+        "unmarked_max_clouds": 25,
+        "_unmarked_frame_margin_pt": "Space kept clear inside the sheet border and title block edge when looking for unmarked changes.",
+        "unmarked_frame_margin_pt": 10,
+        "_unmarked_fallback_area": "If the sheet border / title block lines can't be found, look only inside this part of the sheet (fractions of width/height).",
+        "unmarked_fallback_area": { "left": 0.07, "top": 0.02, "right": 0.905, "bottom": 0.98 },
+        "_unmarked_line_max_chars": "Unmarked changes: each added/removed text line is cut to this many characters, then '...'.",
+        "unmarked_line_max_chars": 120,
+        "_unmarked_type_min_share": "An area counts as having ink ADDED (or REMOVED) only if at least this share of its changed ink was added (or removed). Both -> CHANGED.",
+        "unmarked_type_min_share": 0.1,
+        "_moved_text_match_share": "MOVED: one area's added text and another's removed text count as the same text if this share of their words match.",
+        "moved_text_match_share": 0.8,
+        "_moved_max_distance_pt": "MOVED: the two areas must be at most this far apart (pt, edge to edge).",
+        "moved_max_distance_pt": 300,
+
+        "_cloud_pad_pt": "Back-check PDF: space between a markup and its cloud.",
+        "cloud_pad_pt": 8,
+
+        "_debug_dpi": "Resolution of the debug PNGs in debug/.",
+        "debug_dpi": 50
+    }
+}

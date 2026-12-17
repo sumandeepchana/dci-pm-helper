@@ -1,0 +1,11 @@
+# What the web app needs on the server (Render). Pinned, so every build is the same.
+# Every package here has a ready-made Linux wheel for Python 3.12 (no compiling on Render).
+pymupdf==2.2
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+openpyxl==3.1.5
+fastapi==0.168.2
+starlette==1.10.0
+uvicorn==0.58.0
+python-multipart==0.0.36
+itsdangerous==2.2.0

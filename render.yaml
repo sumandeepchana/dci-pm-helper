@@ -1,0 +1,21 @@
+# Render "Blueprint": tells Render how to build and run the DCI PM Helper.
+# Native Python service (no Docker). Secrets are NOT in this file:
+#   APP_PASSWORD   - Render asks you to type it when you create the service (sync: false)
+#   SESSION_SECRET - Render makes up a long random value by itself (generateValue)
+services:
+  - type: web
+    name: dci-pm-helper
+    runtime: python
+    plan: standard            # 2 GB RAM. Smaller plans run out of memory on big sheets.
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: HELPERS
+        value: markupcheck    # library helpers stay OFF online (company RFIs stay on DCI machines)
+      - key: APP_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
