@@ -7,7 +7,10 @@ Turns the raw Bluebeam annotations into a clean list of MARKUP ITEMS, one per ch
     - "Set to ..." notes are NOT markups. They're the status history. We follow each
       one back to its markup and keep the LATEST status (by date) and the HIGHEST one reached.
     - Colour: callout TEXT colour (from /DA) for FreeText, line colour (/C) for the rest.
-      RED = ADD/CHANGE, GREEN = DELETE, anything else = INFO (not checked).
+      RED = ADD/CHANGE, GREEN = DELETE, anything else = INFO (not checked) - EXCEPT a
+      callout / text box with words in another colour: checked as ADD/CHANGE, with a note.
+    - No-status markups are only skipped when OTHER markups in the same set have a status.
+      If nobody in the set used statuses, every markup gets checked.
 
 How to run it (from the project folder, with the .venv active):
     python -m helpers.markupcheck.markups          # prints a summary per sheet
@@ -24,7 +27,8 @@ import pymupdf
 from helpers.markupcheck.inventory import FIXTURES, annotation_color, read_sheet_number
 from shared.settings import load_config
 
-INTENT = {"RED": "ADD/CHANGE", "GREEN": "DELETE"}   # any other colour -> "INFO"
+INTENT = {"RED": "ADD/CHANGE", "GREEN": "DELETE"}   # any other colour -> "INFO" (but see below)
+NONSTANDARD_NOTE = "non-standard colour - assumed ADD"   # text callout that isn't red or green
 
 
 @dataclass
@@ -45,6 +49,9 @@ class MarkupItem:
     status_history: list = field(default_factory=list)  # [(date text, status), ...] oldest first
     parts: list = field(default_factory=list)   # each member: {"type", "subject", "bbox", "points"}
     notes: list = field(default_factory=list)   # e.g. "status went back"
+    # True = "no Bluebeam status" means skip it (the set uses statuses, this one has none).
+    # False = nobody in this set used statuses, so check it anyway.
+    status_required: bool = True
 
 
 # ---------------------------------------------------------------------------
@@ -179,10 +186,21 @@ def read_page(doc, page, settings, next_id):
             if unknown:
                 notes.append(f"unknown status: {', '.join(sorted(unknown))}")
 
+        # Intent: red = add/change, green = delete. Other colours are info only, EXCEPT a
+        # callout / text box with words in it: someone wrote a change in the wrong colour,
+        # so check it as an add (lines and shapes in other colours stay info).
+        intent = INTENT.get(colour)
+        if intent is None:
+            has_words = any(a.type[1] == "FreeText" and (a.info.get("content") or "").strip()
+                            for a in annots)
+            intent = "ADD/CHANGE" if has_words else "INFO"
+            if has_words:
+                notes.append(NONSTANDARD_NOTE)
+
         box = join_boxes([a.rect for a in annots])
         items.append(MarkupItem(
             sheet=sheet, page=page.number + 1, id=next_id, colour=colour,
-            intent=INTENT.get(colour, "INFO"), types=types, text=text,
+            intent=intent, types=types, text=text,
             author=parts[root].info.get("title", ""),
             bluebeam_status=latest, highest_status=highest,
             bbox=(box.x0, box.y0, box.x1, box.y1), member_xrefs=members,
@@ -206,6 +224,10 @@ def read_markups(pdf_path, settings=None):
         for page in doc:
             page_items, next_id = read_page(doc, page, settings, next_id)
             items += page_items
+    # The no-status rule only makes sense if this set uses statuses at all
+    if not any(i.bluebeam_status for i in items):
+        for i in items:
+            i.status_required = False
     return items
 
 

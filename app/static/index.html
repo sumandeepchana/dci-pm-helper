@@ -90,6 +90,11 @@
   ul { margin: 0; padding-left: 20px; } li { margin-bottom: 4px; }
   .downloads { display: flex; gap: 14px; margin-top: 26px; }
   .small { font-size: 12px; color: var(--steel); margin-top: 10px; }
+  .problems { margin-bottom: 16px; padding: 12px 16px; border-left: 4px solid var(--red);
+              background: #FDECEE; border-radius: 4px; color: var(--red); }
+  .problems ul { margin-top: 6px; }
+  .found { margin-bottom: 14px; font-weight: 600; }
+  .found .why { font-weight: 400; color: var(--steel); }
 </style>
 </head>
 <body>
@@ -136,6 +141,11 @@
     </div>
 
     <div class="results" id="results">
+      <div class="problems" id="problems-wrap" style="display:none">
+        <b>Sheet number problems - some markups couldn't be checked:</b>
+        <ul id="problems"></ul>
+      </div>
+      <div class="found" id="found"></div>
       <div class="tiles">
         <div class="tile done"><div class="n" id="t-done">0</div><div class="t">Done</div></div>
         <div class="tile nf"><div class="n" id="t-nf">0</div><div class="t">Not found</div></div>
@@ -267,6 +277,19 @@ function stop() { clearInterval(poller); poller = null; $("check").disabled = !(
 function showResults(d) {
   $("progress").style.display = "none";
   const r = d.result;
+  // Sheet-number problems first, in red
+  $("problems-wrap").style.display = r.sheet_problems.length ? "block" : "none";
+  fillList("problems", r.sheet_problems);
+  // Always say how many markups were found, checked and ignored (never silent zeros)
+  const f = r.found, why = Object.entries(f.reasons).map(([k, n]) => `${n} ${k}`).join(", ");
+  $("found").textContent = `Markups found: ${f.total} (checked ${f.checked}, ignored ${f.ignored})`;
+  if (why || f.assumed_add) {
+    const span = document.createElement("span");
+    span.className = "why";
+    span.textContent = (why ? `  Ignored because: ${why}.` : "") +
+      (f.assumed_add ? `  ${f.assumed_add} text markup(s) in a non-standard colour were checked as ADD.` : "");
+    $("found").appendChild(span);
+  }
   $("t-done").textContent = r.tiles.done;
   $("t-nf").textContent = r.tiles.not_found;
   $("t-rv").textContent = r.tiles.review_partial;

@@ -19,6 +19,8 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
+from helpers.markupcheck.check import ignore_reason
+from helpers.markupcheck.markups import NONSTANDARD_NOTE
 from shared.branding import (CHARCOAL, DCI_RED, LIGHT_GRAY, STATUS_COLOURS, STEEL_GRAY, WHITE,
                              FONT_ORDER, find_font_files, rgb)
 
@@ -55,7 +57,29 @@ def summarize(run):
         if redesigned:
             headlines.append(f"{sheet}: area around {redesigned} markup{'s' if redesigned != 1 else ''} "
                              f"redesigned - check intent")
-    return {"sheets": sheets, "flags": flags, "headlines": headlines}
+    return {"sheets": sheets, "flags": flags, "headlines": headlines, "found": count_found(run)}
+
+
+def count_found(run):
+    """Every markup in the set, on ANY sheet: how many were checked, how many ignored and why.
+    Shown on every run, so a run can never show silent zeros."""
+    results = [run.results[i.id] for i in run.items if i.id in run.results]
+    ignored = [r for r in results if r.status == "IGNORED"]
+    reasons = Counter(ignore_reason(r) for r in ignored)
+    return {"total": len(run.items), "checked": len(results) - len(ignored), "ignored": len(ignored),
+            "reasons": {k: reasons[k] for k in ("no status", "colour", "sheet not matched") if reasons[k]},
+            "assumed_add": sum(NONSTANDARD_NOTE in i.notes for i in run.items)}
+
+
+def found_line(found):
+    """'Markups found: 7 (checked 2, ignored 5: 5 sheet not matched)'"""
+    line = f"Markups found: {found['total']} (checked {found['checked']}, ignored {found['ignored']}"
+    if found["reasons"]:
+        line += ": " + ", ".join(f"{n} {why}" for why, n in found["reasons"].items())
+    line += ")"
+    if found["assumed_add"]:
+        line += f". {found['assumed_add']} text markup(s) in a non-standard colour were checked as ADD."
+    return line
 
 
 # ---------------------------------------------------------------------------
@@ -147,7 +171,8 @@ def _cover_html(run, summary, project, markup_name, final_name):
                     f"{escape(i.bluebeam_status)}; MarkupCheck: <b>{escape(r.status)}</b>. {escape(r.reason)}</li>"
                     for i, r in summary["flags"]) or "<li>None</li>"
     headlines = "".join(f"<li>{escape(h)}</li>" for h in summary["headlines"]) or "<li>None</li>"
-    notes = "".join(f"<li>{escape(n)}</li>" for n in run.sheet_notes)
+    problems = "".join(f"<li>{escape(n)}</li>" for n in run.sheet_problems)
+    notes = "".join(f"<li>{escape(n)}</li>" for n in run.sheet_notes if n not in run.sheet_problems)
     legend = " &nbsp; &nbsp; &nbsp; ".join(f'<span class="key" style="color:#{STATUS_COLOURS[k][0]}">&#9632; {label}</span>'
                      for k, label in [("DONE", "Done: green check mark, no cloud"),
                                       ("NOT FOUND", "Not found (thick cloud = flag)"),
@@ -157,6 +182,8 @@ def _cover_html(run, summary, project, markup_name, final_name):
     <div class="bar">MarkupCheck &nbsp;|&nbsp; Back-check report</div>
     <p class="meta"><b>Project:</b> {escape(project)} &nbsp;&nbsp; <b>Date:</b> {date.today():%B %d, %Y}<br>
        <b>Markup set:</b> {escape(markup_name)} &nbsp;&nbsp; <b>Final set:</b> {escape(final_name)}</p>
+    {f'<h2>Sheet number problems</h2><ul class="problems">{problems}</ul>' if problems else ''}
+    <p class="meta"><b>{escape(found_line(summary["found"]))}</b></p>
     <table>
       <tr><th class="left">Sheet</th><th>Done</th><th>Partial</th><th>Not found</th><th>Needs review</th>
           <th>Ignored</th><th>Unmarked areas</th><th>% done</th><th>Flags</th></tr>
@@ -190,6 +217,7 @@ def _cover_css(font_name):
     .legend {{ margin-top: 16px; font-size: 12px; }}
     .key {{ margin-right: 22px; font-weight: bold; }}
     .small {{ font-size: 10px; color: #{STEEL_GRAY}; }}
+    .problems li {{ color: #{DCI_RED}; font-weight: bold; }}
     """
 
 
@@ -326,7 +354,8 @@ def write_excel(run, out_path, project, markup_name, final_name):
         ws.cell(row=1, column=col).fill = PatternFill("solid", fgColor=DCI_RED)
     ws.row_dimensions[1].height = 34
     meta = [("Project", project), ("Date", f"{date.today():%B %d, %Y}"),
-            ("Markup set", markup_name), ("Final set", final_name)]
+            ("Markup set", markup_name), ("Final set", final_name),
+            ("Markups", found_line(summary["found"]).removeprefix("Markups found: "))]
     for n, (k, v) in enumerate(meta, start=2):
         ws.cell(row=n, column=1, value=k).font = Font(name=FONT, bold=True, color=STEEL_GRAY)
         ws.cell(row=n, column=2, value=v).font = Font(name=FONT, color=CHARCOAL)

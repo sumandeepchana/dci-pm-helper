@@ -45,7 +45,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from helpers.markupcheck.pages import pair_sheets, sheet_numbers
 from helpers.markupcheck.run import run_job
-from shared.outputs import summarize
+from shared.outputs import found_line, summarize
 from shared.settings import load_config
 
 CONFIG = load_config()
@@ -422,7 +422,11 @@ def run_in_background(job_id):
                    "headlines": summary["headlines"],
                    "sheets": [{"sheet": s["sheet"], "pct_done": round(s["pct_done"] * 100),
                                "unmarked": s["unmarked"]} for s in summary["sheets"]],
-                   "notes": run.sheet_notes,
+                   # always shown, so a run can never show silent zeros
+                   "found": summary["found"],
+                   "found_line": found_line(summary["found"]),
+                   "sheet_problems": run.sheet_problems,
+                   "notes": [n for n in run.sheet_notes if n not in run.sheet_problems],
                })
         log.info("job %s finished in %.0f s", job_id[:8], time.time() - started)
     except Exception as err:

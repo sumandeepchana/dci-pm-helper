@@ -35,7 +35,8 @@ def read_sheet_number(page, settings):
       1. Draw a box over the bottom-right corner (size comes from config.json).
       2. Get only the words inside that box. We never search the whole page,
          because the notes mention lots of other sheets (like "S1.03").
-      3. Keep the words that look like a sheet number.
+      3. Keep the words that look like a sheet number (S2.07, S3.21A, S2.11-MR ...),
+         but never one right after "LEVEL" ("LEVEL B1" in the sheet title isn't a sheet number).
       4. The sheet number is printed BIG, so pick the tallest one.
     """
     box_cfg = settings["title_block_box"]
@@ -45,9 +46,17 @@ def read_sheet_number(page, settings):
                           page_box.x1, page_box.y1)
 
     pattern = re.compile(settings["sheet_number_pattern"])
-    # each word = (x0, y0, x1, y1, text, ...). Height = y1 - y0 = how big the text is.
+    not_after = {w.upper() for w in settings.get("sheet_number_not_after", [])}
+    # each word = (x0, y0, x1, y1, text, block no, line no, word no).
+    # Height = y1 - y0 = how big the text is.
     words = page.get_text("words", clip=corner)
-    matches = [w for w in words if pattern.fullmatch(w[4])]
+    by_position = {(w[5], w[6], w[7]): w[4] for w in words}
+
+    def word_before(w):
+        """The word just before this one on the same line ("" if it's the first)."""
+        return by_position.get((w[5], w[6], w[7] - 1), "").upper().rstrip(":")
+
+    matches = [w for w in words if pattern.fullmatch(w[4]) and word_before(w) not in not_after]
     if not matches:
         return ""
     tallest = max(matches, key=lambda w: w[3] - w[1])

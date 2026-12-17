@@ -40,7 +40,7 @@ import numpy as np
 import pymupdf
 
 from helpers.markupcheck.inventory import FIXTURES
-from helpers.markupcheck.markups import read_markups
+from helpers.markupcheck.markups import NONSTANDARD_NOTE, read_markups
 from helpers.markupcheck.pages import (measure_alignment, open_clean_original,
                                        pair_sheets, render_gray)
 from helpers.markupcheck.regions import find_detail_boxes_both, region_for_item
@@ -50,6 +50,20 @@ from shared.settings import load_config
 FLAG_WHEN = "Engineering Backchecks Completed"
 WIDEST = 150   # a match only at this tolerance gets "matched wide - confirm"
 REDESIGN_NOTE = "area redesigned - check intent, not just tags"
+
+# Why a markup was IGNORED (the web page counts these, so a run never shows silent zeros)
+IGNORED_NO_STATUS = "no Bluebeam status (reference only)"
+IGNORED_SHEET = "sheet not matched in the final set"
+NO_STATUS_IN_SET_NOTE = "No markup in this set has a Bluebeam status, so every markup was checked."
+
+
+def ignore_reason(result):
+    """Group an IGNORED result's reason into 'no status', 'colour' or 'sheet not matched'."""
+    if result.reason == IGNORED_NO_STATUS:
+        return "no status"
+    if result.reason == IGNORED_SHEET:
+        return "sheet not matched"
+    return "colour"
 
 
 @dataclass
@@ -476,21 +490,27 @@ def method_ink_gone(item, ev, what="under the shape"):
 # Checking one item (everything except method A's word hand-out)
 # ---------------------------------------------------------------------------
 
+def skipped_for_no_status(item):
+    """No Bluebeam status AND the rest of the set uses statuses -> reference only."""
+    return not item.bluebeam_status and item.status_required
+
+
 def needs_text_check(item):
-    return bool(item.bluebeam_status) and item.colour == "RED" and bool(tokens_of(item.text))
+    return (not skipped_for_no_status(item) and item.intent == "ADD/CHANGE"
+            and bool(tokens_of(item.text)))
 
 
 def check_item(item, region, ev):
     """Run method B or C (or mark IGNORED). Returns (status, method, tolerance, reason, notes)."""
-    if not item.bluebeam_status:
-        return "IGNORED", "-", "-", "no Bluebeam status (reference only)", []
-    if item.colour not in ("RED", "GREEN"):
+    if skipped_for_no_status(item):
+        return "IGNORED", "-", "-", IGNORED_NO_STATUS, []
+    if item.intent == "INFO":
         return "IGNORED", "-", "-", f"{item.colour.lower()} colour (info only)", []
 
-    if item.colour == "RED":
+    if item.intent == "ADD/CHANGE":     # red, or a text callout in a non-standard colour
         return (*_with_method("C pixels", method_c(item, region, ev)), [])
 
-    # GREEN
+    # DELETE (green)
     parts = shape_parts(item)
     if all(is_line(p) for p in parts):
         # Lines: the line's own ink decides; nearby words are extra evidence only
@@ -513,6 +533,8 @@ def _with_method(method, result):
 def finish(item, region, status, method, tol, reason, notes, alignment_warning):
     """Apply the low-confidence rules and the FLAG, and build the CheckResult."""
     notes = list(region.notes) + list(notes)
+    if NONSTANDARD_NOTE in item.notes:
+        notes.insert(0, NONSTANDARD_NOTE)
     if tol == str(WIDEST) and status in ("DONE", "PARTIAL", "NEEDS REVIEW"):
         notes.append("matched wide - confirm")
     if any(n.startswith("spans 2 details") for n in region.notes) and status in ("DONE", "PARTIAL"):
@@ -589,8 +611,9 @@ class CheckRun:
     """Everything one Markup Check run found."""
     items: list                                   # MarkupItems
     results: dict                                 # {item id: CheckResult}
-    sheet_notes: list                             # warnings about sheets
+    sheet_notes: list                             # warnings about sheets (includes sheet_problems)
     unmarked: dict = field(default_factory=dict)  # {sheet: UnmarkedResult}
+    sheet_problems: list = field(default_factory=list)  # sheet numbers missing / twice / not matched
     sheets: list = field(default_factory=list)    # [(sheet, page index in the FINAL set)]
 
 
@@ -605,14 +628,18 @@ def run_check(markup_pdf, final_pdf, settings=None, progress=print):
     final = pymupdf.open(final_pdf)
     try:
         pairing = pair_sheets(original, final, settings)
-        run.sheet_notes += pairing.problems
-        run.sheet_notes += [f"sheet {s} is not in the final set" for s in pairing.missing_in_final]
+        run.sheet_problems = pairing.problems + [f"sheet {s} is in the markup set but not in the final set"
+                                                 for s in pairing.missing_in_final]
+        run.sheet_notes += run.sheet_problems
+        if items and not any(i.status_required for i in items):
+            run.sheet_notes.append(NO_STATUS_IN_SET_NOTE)
 
-        # Items on sheets that aren't in the final can't be checked
+        # Items on sheets that aren't in the final (or with no sheet number) can't be checked
+        paired = {sheet for sheet, _, _ in pairing.pairs}
         for item in items:
-            if item.sheet in pairing.missing_in_final or not item.sheet:
-                run.results[item.id] = CheckResult(item.id, item.sheet, "NEEDS REVIEW", "-", "-",
-                                                   "sheet not found in the final set")
+            if item.sheet not in paired:
+                run.results[item.id] = CheckResult(item.id, item.sheet, "IGNORED", "-", "-",
+                                                   IGNORED_SHEET)
 
         for n, (sheet, o_index, f_index) in enumerate(pairing.pairs, start=1):
             progress(f"Checking sheet {n} of {len(pairing.pairs)} ({sheet})...")
